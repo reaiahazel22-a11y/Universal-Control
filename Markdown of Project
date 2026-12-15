@@ -1,0 +1,106 @@
+# UniversalControl
+
+Complete, production-grade Paper server restriction, limit, and gameplay balance suite for **Minecraft 1.21.11, 26.1, 26.2, and 26.3** (Java 21+).
+
+Control every item, enchantment, potion effect, PvP combat rule, crafting/smithing/brewing/cooking recipe, villager trade, block, entity, gameplay mechanic, and player/world override through a synchronized 13-category `/ucontrol` Chest GUI or clean YAML configuration files.
+
+---
+
+## Key Features
+
+- **13-Category In-Game Chest GUI (`/ucontrol`)** — Search, filter (`ALL` / `ENABLED` / `DISABLED` / `LIMITED`), pick items directly from your inventory, edit limits via chat prompts, apply presets, and review audit logs without touching config files.
+- **Universal Item Control** — Disable items or enforce 4 limit tiers (`max-per-player`, `max-per-inventory`, `max-stack`, `max-per-server`) plus 9 lifecycle locks (pickup, dropping, usage, crafting, trading, movement, placement, consumption, spawning).
+- **Air-Tight Enforcement & Creative Lockouts** — When an item is disabled (e.g., Mace, TNT, End Crystal):
+  - Blocks crafting tables, Crafter autocrafters, smithing tables, furnaces/smokers/blast furnaces, and villager trades.
+  - Prevents all melee, bow/crossbow, projectile, and Mace PvP damage with disabled items.
+  - Strips or blocks disabled items in Creative mode (`enforce-in-creative: true`), inside **Bundles** and **Shulker Boxes**, on container opens, hopper pickups, and dispenser activations.
+- **Enchantments & Potion Effects** — Disable individual enchantments or cap max levels across enchanting tables, anvils, books, and existing gear; restrict potion amplifiers, durations, splashes, lingering potions, tipped arrows, beacons, commands, and suspicious stew/food.
+- **Combat & Gameplay Mechanics** — Toggle shields (+ custom cooldown ticks), bows, crossbows, tridents, end crystals, explosives, Totem pops, sweep attacks, critical hits, Mace smash attacks, Elytra flight/fireworks, Nether roof, raids, Ender Chests, Riptide, and more.
+- **Blocks & Entities** — Control placement, breaking, interaction, natural chunk-generation cleanup (`prevent-generation`), mob spawning, spawn eggs, and command summoning per world.
+- **Built-In Help & Guide Book** — `/uchelp [commands|gui|permissions]` prints formatted help in chat, and `/ucbook` gives players a 6-page written Command Guide book listing every command and its purpose.
+- **Per-Player, Group & World Overrides + Presets + Audit Logs** — Built-in presets (`Vanilla Default`, `Competitive PvP`, `Survival Balance`, `Anarchy Safe`) plus timestamped action history in `history.log`.
+
+---
+
+## Requirements
+
+- **Server Software**: Paper `1.21.11`, `26.1`, `26.2`, or `26.3`
+- **Java Runtime**: Java `21+` (including Java 25)
+- **Build Tool**: Gradle `8.12+` (Kotlin DSL)
+
+---
+
+## Building from Source
+
+Clone the repository (or extract the exported ZIP), open a terminal in the folder containing `build.gradle.kts`, and run:
+
+```bash
+gradle build
+```
+
+The compiled plugin JAR will be generated at:
+
+```text
+build/libs/UniversalControl-1.0.0.jar
+```
+
+---
+
+## Installation
+
+1. Copy `UniversalControl-1.0.0.jar` into your Paper server's `plugins/` folder.
+2. Start or restart your server to generate default configs inside `plugins/UniversalControl/`.
+3. Ensure admins have `universalcontrol.admin` (default: `op`).
+4. Run `/ucontrol` in-game to open the GUI, or `/uchelp` / `/ucbook` for the full command guide.
+
+---
+
+## Commands
+
+| Command | Aliases | Description | Permission |
+| :--- | :--- | :--- | :--- |
+| `/ucontrol` | `/uc`, `/universalcontrol` | Opens the 13-category Admin Chest GUI | `universalcontrol.admin` |
+| `/ucontrol search <item>` | — | Opens Item Restrictions filtered by `<item>` | `universalcontrol.admin` |
+| `/ucontrol disable <item>` | — | Disables an item globally (crafting, PvP, usage & Creative) | `universalcontrol.admin` |
+| `/ucontrol enable <item>` | — | Re-enables a disabled item | `universalcontrol.admin` |
+| `/ucontrol limit <item> <amount>` | — | Sets max per player (`-1` for unlimited) | `universalcontrol.admin` |
+| `/ucontrol remove <item>` | — | Purges an item from players, chests, bundles, shulkers & world | `universalcontrol.admin` |
+| `/ucontrol preset <name>` | — | Applies a built-in or saved preset | `universalcontrol.admin` |
+| `/ucontrol reload` | — | Reloads all 9 YAML configuration files and registries | `universalcontrol.admin` |
+| `/ucontrol reset` | — | Resets all rules to Vanilla defaults (requires confirmation) | `universalcontrol.admin` |
+| `/ucontrol help [topic]` | `/uchelp [commands\|gui\|permissions]` | Prints command meanings, GUI steps, or permissions in chat | `universalcontrol.admin` |
+| `/ucontrol book` | `/ucbook` | Gives you a 6-page written Command Guide book | `universalcontrol.admin` |
+
+---
+
+## Permissions
+
+| Permission | Default | Description |
+| :--- | :--- | :--- |
+| `universalcontrol.admin` | `op` | Full access to `/ucontrol`, `/uchelp`, and `/ucbook` |
+| `universalcontrol.bypass.all` | `false` | Bypass all UniversalControl restrictions |
+| `universalcontrol.bypass.items` | `false` | Bypass item bans, limits, and Creative locks |
+| `universalcontrol.bypass.enchantments` | `false` | Bypass enchantment bans and level caps |
+| `universalcontrol.bypass.effects` | `false` | Bypass potion effect blocks and duration/amplifier caps |
+| `universalcontrol.bypass.combat` | `false` | Bypass combat, weapon, armor, and PvP rules |
+| `universalcontrol.bypass.crafting` | `false` | Bypass crafting, smithing, brewing, and trade blocks |
+| `universalcontrol.bypass.blocks` | `false` | Bypass block place, break, and interact locks |
+| `universalcontrol.bypass.entities` | `false` | Bypass mob spawn, spawn egg, and summon locks |
+| `universalcontrol.bypass.gameplay` | `false` | Bypass global gameplay toggles |
+
+---
+
+## Configuration Files
+
+All configuration files live in `plugins/UniversalControl/` and stay synced with in-game GUI changes:
+
+- `config.yml` — Global behavior, Creative enforcement, exempt worlds, combat & gameplay rules
+- `items.yml` — Material bans, 4 limit tiers, and 9 lifecycle flags
+- `enchantments.yml` — Disabled enchantments, level caps, and source blocks
+- `effects.yml` — Status effect caps, delivery locks, and active-effect stripping
+- `blocks.yml` — Placement, breaking, interaction, and chunk-generation blocks
+- `entities.yml` — Mob spawning, summoning, spawn eggs, and interactions
+- `recipes.yml` — Crafting, smithing, brewing, furnace/cooking, and villager trade blocks
+- `players.yml` — Per-player, permission group, and world-specific overrides
+- `presets.yml` — Built-in and custom restriction profiles
+- `history.log` — Persistent timestamped audit log
